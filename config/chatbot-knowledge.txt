@@ -1,0 +1,75 @@
+SITE : GestionOCR — Gestion bancaire avec OCR
+
+PRÉSENTATION
+GestionOCR est une plateforme permettant d'importer des relevés bancaires
+(PDF, JPG, PNG), d'en extraire automatiquement les mouvements par OCR, de
+vérifier/corriger ces mouvements, puis de les consulter dans un historique
+avec recherche, filtres et export.
+
+CRÉATION DE COMPTE
+Pour créer un compte, l'utilisateur clique sur "S'inscrire" depuis la page
+de connexion (login.php), renseigne son nom, prénom, email et mot de passe,
+puis valide. Un compte est créé avec le rôle "Utilisateur" par défaut.
+
+CONNEXION
+La connexion se fait depuis login.php avec l'email et le mot de passe.
+En cas d'oubli de mot de passe, un lien "Mot de passe oublié" est disponible
+(mot-de-passe-oublie.php).
+
+MENU / NAVIGATION (barre latérale gauche)
+- Dashboard : vue d'ensemble avec statistiques (nombre de relevés importés,
+  montants, dernières activités).
+- Importer un relevé : permet de téléverser un fichier PDF/JPG/PNG, lance
+  l'extraction OCR, puis affiche les mouvements détectés pour vérification
+  avant enregistrement définitif en base.
+- Historique : liste de tous les relevés importés, avec recherche, filtres
+  (date, statut, montant), tri, pagination, et export (Word, Excel, PDF,
+  CSV, JSON, XML).
+- Notifications : centre de notifications (import terminé, erreurs, etc.),
+  avec un badge indiquant le nombre de notifications non lues.
+- Profil : modification des informations personnelles, changement de mot
+  de passe, photo de profil.
+- Paramètres : préférences (thème clair/sombre, langue, notifications).
+- (Administrateurs uniquement) Utilisateurs : gestion des comptes
+  (création, modification, désactivation).
+- (Administrateurs uniquement) Journal d'audit : historique de toutes les
+  actions effectuées sur la plateforme.
+
+IMPORTER UN DOCUMENT — étapes détaillées
+1. Cliquer sur "Importer un relevé" dans le menu.
+2. Sélectionner ou glisser-déposer un fichier (formats acceptés : PDF, JPG, PNG).
+3. Lancer l'analyse OCR : les mouvements (date, libellé, montant, type)
+   sont extraits automatiquement.
+4. Vérifier et corriger si besoin les valeurs détectées (l'OCR peut se
+   tromper, notamment sur des scans de mauvaise qualité).
+5. Valider pour enregistrer le relevé et ses mouvements en base de données.
+6. Une notification confirme la réussite de l'import.
+
+CONSULTER LES RÉSULTATS
+Les relevés importés apparaissent dans "Historique". En cliquant sur un
+relevé, l'utilisateur accède au détail (releve-detail.php) : liste des
+mouvements, totaux, possibilité de modifier/supprimer un mouvement, de
+valider ou rouvrir le relevé.
+
+MESSAGES D'ERREUR COURANTS
+- "Email ou mot de passe incorrect" : les identifiants saisis ne
+  correspondent à aucun compte actif.
+- "Ce compte est désactivé" : contacter un administrateur pour réactivation.
+- Erreur lors de l'import : le fichier peut être corrompu, trop volumineux,
+  ou dans un format non supporté (seuls PDF/JPG/PNG sont acceptés).
+- "Jeton de sécurité invalide" : la session a expiré, il faut rafraîchir
+  la page et réessayer.
+
+RÔLES
+- Administrateur : accès complet, gestion des utilisateurs, journal d'audit.
+- Utilisateur : import, consultation et gestion de ses propres relevés.
+
+CONSEILS D'UTILISATION
+- Utiliser des scans nets et bien cadrés pour un meilleur résultat OCR.
+- Vérifier systématiquement les montants extraits avant de valider un import.
+- Utiliser les filtres de l'historique pour retrouver rapidement un relevé.
+- Le mode sombre est disponible via l'icône lune dans la barre du haut.
+
+CONTACT
+Un formulaire de contact est disponible sur la page d'accueil publique
+pour toute question non couverte par cet assistant.

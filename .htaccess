@@ -1,0 +1,21 @@
+# Gestion Bancaire OCR — configuration Apache (WAMP/XAMPP/Laragon compatible)
+
+# Page 404 personnalisée pour tout lien inexistant
+ErrorDocument 404 /404.php
+
+# Empêche l'affichage du contenu des dossiers sans index
+Options -Indexes
+
+# Type MIME correct pour les fichiers JSON/XML générés côté client
+<IfModule mod_mime.c>
+  AddType application/json .json
+  AddType application/xml .xml
+</IfModule>
+
+# Interdit l'accès direct aux dossiers techniques depuis le navigateur
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^config/ - [F,L]
+  RewriteRule ^includes/ - [F,L]
+  RewriteRule ^sql/ - [F,L]
+</IfModule>

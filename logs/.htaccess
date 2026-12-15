@@ -1,0 +1,2 @@
+# Empêche l'accès direct aux logs (contiennent des mots de passe temporaires/liens de reset en dev local)
+Require all denied
